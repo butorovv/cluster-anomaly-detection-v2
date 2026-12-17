@@ -27,6 +27,7 @@ qt_add_library(cluster_ui STATIC
     views/dashboard.cpp
     views/diagnostics.cpp
     views/events.cpp
+    views/expertconclusion.cpp
     views/nodeview.cpp
     views/launchdialog.cpp
     views/historybar.cpp

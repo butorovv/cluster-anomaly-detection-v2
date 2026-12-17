@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/butorovv/cluster-anomaly-detection-v2/internal/app/telemetryarchive"
+	"github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/knowledge"
 	archive "github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/telemetry/archive/postgres"
 	"github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/telemetry/delivery/kafkainput"
 	"github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/telemetry/domain"
@@ -177,7 +178,14 @@ func serve(ctx context.Context, args []string) error {
 	}}
 	catalog := &telemetryarchive.Catalog{RunsRoot: *runs, ReviewRoot: *review, Client: client}
 	catalog.Prime(ctx, slog.Default())
-	server := &http.Server{Addr: *listen, Handler: telemetryarchive.Handler(catalog, reader, stream),
+	expert, err := knowledge.New()
+	if err != nil {
+		return err
+	}
+	mux := http.NewServeMux()
+	mux.Handle(knowledge.ConclusionPath, knowledge.Handler(catalog, expert, slog.Default()))
+	mux.Handle("/", telemetryarchive.Handler(catalog, reader, stream))
+	server := &http.Server{Addr: *listen, Handler: mux,
 		ReadHeaderTimeout: 2 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 8 * time.Second, MaxHeaderBytes: 8192}
 	go func() {
 		<-ctx.Done()

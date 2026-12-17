@@ -159,6 +159,9 @@ Events::Events(QWidget *parent) : QWidget(parent)
     open_ = new QPushButton(tr("Открыть в диагностике"));
     open_->setObjectName("primary");
     details->addWidget(open_);
+    expert_ = new QPushButton(tr("Экспертное заключение"));
+    expert_->setObjectName("eventExpert");
+    details->addWidget(expert_);
     technicalToggle_ = new QPushButton(tr("Технические подробности   ›"));
     technicalToggle_->setObjectName("technicalDisclosure");
     technicalToggle_->setCheckable(true);
@@ -200,6 +203,9 @@ Events::Events(QWidget *parent) : QWidget(parent)
             const auto copy = *event;
             emit eventSelected(copy.group, copy.detected, copy.closed);
         }
+    });
+    connect(expert_, &QPushButton::clicked, this, [this] {
+        if (const auto *event = selectedEvent()) emit expertRequested(event->group, event->detected, event->id);
     });
     showDetails();
 }
@@ -285,6 +291,7 @@ void Events::showDetails()
 {
     const auto *event = selectedEvent();
     open_->setEnabled(event != nullptr);
+    expert_->setEnabled(event != nullptr);
     technicalToggle_->setEnabled(event != nullptr);
     title_->setText(event ? tr("Группа %1").arg(event->group) : tr("Выберите событие"));
     detected_->setText(event ? timeText(event->detected) : QStringLiteral("—"));

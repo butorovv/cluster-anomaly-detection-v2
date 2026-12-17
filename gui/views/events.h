@@ -33,6 +33,7 @@ public:
 signals:
     void filterChanged();
     void eventSelected(const QString &group, const QDateTime &detected, const QDateTime &closed);
+    void expertRequested(const QString &group, const QDateTime &detected, const QString &event);
 
 private:
     void showDetails();
@@ -52,6 +53,7 @@ private:
     QLabel *votes_;
     QLabel *technical_;
     QPushButton *open_;
+    QPushButton *expert_;
     QPushButton *technicalToggle_;
     EventTable *model_;
     QSortFilterProxyModel *sort_;

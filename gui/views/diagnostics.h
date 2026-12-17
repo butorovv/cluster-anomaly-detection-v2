@@ -30,6 +30,7 @@ signals:
     void timeSelected(const QDateTime &time);
     void nodeSelected(const QString &node);
     void journalSelected(const QString &group);
+    void expertRequested(const QString &group, const QDateTime &tick);
 
 private:
     void resizeEvent(QResizeEvent *event) override;
@@ -49,6 +50,8 @@ private:
     QLabel *details_;
     QLabel *outside_;
     QLabel *evidence_;
+    QPushButton *expert_;
+    QDateTime selectedTick_;
     QTableView *table_;
     NodeTable *nodes_;
     ScoreChart *chart_;

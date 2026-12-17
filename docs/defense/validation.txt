@@ -1,0 +1,118 @@
+=== RUN   TestAcceptanceIFCoverage
+=== RUN   TestAcceptanceIFCoverage/missing_inside_with_positive_outside
+=== RUN   TestAcceptanceIFCoverage/positive_inside_and_partial_zero_outside
+=== RUN   TestAcceptanceIFCoverage/partial_inside_with_positive_on_both_sides
+=== RUN   TestAcceptanceIFCoverage/positive_only_outside_with_complete_inside
+=== RUN   TestAcceptanceIFCoverage/complete_coverage_and_all_quiet
+--- PASS: TestAcceptanceIFCoverage (0.00s)
+    --- PASS: TestAcceptanceIFCoverage/missing_inside_with_positive_outside (0.00s)
+    --- PASS: TestAcceptanceIFCoverage/positive_inside_and_partial_zero_outside (0.00s)
+    --- PASS: TestAcceptanceIFCoverage/partial_inside_with_positive_on_both_sides (0.00s)
+    --- PASS: TestAcceptanceIFCoverage/positive_only_outside_with_complete_inside (0.00s)
+    --- PASS: TestAcceptanceIFCoverage/complete_coverage_and_all_quiet (0.00s)
+=== RUN   TestAcceptanceWitnessWindow
+--- PASS: TestAcceptanceWitnessWindow (0.00s)
+=== RUN   TestAcceptancePresentationUsesActualChannelAndRAvailability
+=== RUN   TestAcceptancePresentationUsesActualChannelAndRAvailability/power_remains_within_D1_but_is_below_its_median
+=== RUN   TestAcceptancePresentationUsesActualChannelAndRAvailability/negative_R_is_different_from_a_missing_witness
+=== RUN   TestAcceptancePresentationUsesActualChannelAndRAvailability/missing_measurement_is_distinct_from_a_missing_witness
+=== RUN   TestAcceptancePresentationUsesActualChannelAndRAvailability/peer_with_negative_R_needs_no_missing-data_investigation
+--- PASS: TestAcceptancePresentationUsesActualChannelAndRAvailability (0.04s)
+    --- PASS: TestAcceptancePresentationUsesActualChannelAndRAvailability/power_remains_within_D1_but_is_below_its_median (0.00s)
+    --- PASS: TestAcceptancePresentationUsesActualChannelAndRAvailability/negative_R_is_different_from_a_missing_witness (0.00s)
+    --- PASS: TestAcceptancePresentationUsesActualChannelAndRAvailability/missing_measurement_is_distinct_from_a_missing_witness (0.00s)
+    --- PASS: TestAcceptancePresentationUsesActualChannelAndRAvailability/peer_with_negative_R_needs_no_missing-data_investigation (0.00s)
+=== RUN   TestKnowledgeValidation
+=== RUN   TestKnowledgeValidation/synthetic/F01/both_high
+=== RUN   TestKnowledgeValidation/synthetic/F01/both_low
+=== RUN   TestKnowledgeValidation/synthetic/F02/opposite_high
+=== RUN   TestKnowledgeValidation/synthetic/F02/opposite_low
+=== RUN   TestKnowledgeValidation/synthetic/F03/temperature_high
+=== RUN   TestKnowledgeValidation/synthetic/F03/temperature_low
+=== RUN   TestKnowledgeValidation/synthetic/F04/power_high
+=== RUN   TestKnowledgeValidation/synthetic/F04/power_low
+=== RUN   TestKnowledgeValidation/synthetic/F05/psu_high_component_high
+=== RUN   TestKnowledgeValidation/synthetic/F06/missing_temperature
+=== RUN   TestKnowledgeValidation/synthetic/F06/missing_power
+=== RUN   TestKnowledgeValidation/synthetic/F07/inside
+=== RUN   TestKnowledgeValidation/synthetic/S01/inside_positive
+=== RUN   TestKnowledgeValidation/synthetic/S02/both_positive
+=== RUN   TestKnowledgeValidation/synthetic/S03/inside_zero_outside_positive
+=== RUN   TestKnowledgeValidation/synthetic/S04/outside_zero_incomplete
+=== RUN   TestKnowledgeValidation/synthetic/S05/coverage_e_positive
+=== RUN   TestKnowledgeValidation/synthetic/C01/colocated
+=== RUN   TestKnowledgeValidation/synthetic/C02/same_witness
+=== RUN   TestKnowledgeValidation/synthetic/C03/same_channel_opposite_sign
+=== RUN   TestKnowledgeValidation/synthetic/C04/different_witness_times
+=== RUN   TestKnowledgeValidation/synthetic/C05/missing_witness
+=== RUN   TestKnowledgeValidation/synthetic/I01/equal
+=== RUN   TestKnowledgeValidation/synthetic/I02/overlap
+=== RUN   TestKnowledgeValidation/synthetic/I03/disjoint
+=== RUN   TestKnowledgeValidation/synthetic/I03/empty_if
+=== RUN   TestKnowledgeValidation/synthetic/I04/missing_hosts
+=== RUN   TestKnowledgeValidation/synthetic/D01/positive_transfer
+=== RUN   TestKnowledgeValidation/synthetic/D02/bi2_without_r
+=== RUN   TestKnowledgeValidation/synthetic/D03/unknown
+=== RUN   TestKnowledgeValidation/synthetic/D04/negative_one_vote
+=== RUN   TestKnowledgeValidation/synthetic/D05/unpublished
+=== RUN   TestKnowledgeValidation/summit/delta0/a12/08:02:40
+=== RUN   TestKnowledgeValidation/summit/delta0/a13/08:02:40
+=== RUN   TestKnowledgeValidation/summit/delta0/a11/08:10:30
+=== RUN   TestKnowledgeValidation/summit/delta0/a12/08:10:30
+=== RUN   TestKnowledgeValidation/summit/delta0/a02/08:15:50
+=== RUN   TestKnowledgeValidation/summit/delta0/a16/09:14:20
+=== RUN   TestKnowledgeValidation/summit/delta0/a01/08:08:20
+=== RUN   TestKnowledgeValidation/summit/delta0/a02/12:29:50
+=== RUN   TestKnowledgeValidation/summit/delta30/a12/08:02:50
+=== RUN   TestKnowledgeValidation/summit/delta30/a12/08:02:40
+=== RUN   TestKnowledgeValidation/summit/delta0/a12/08:02:50
+=== RUN   TestKnowledgeValidation/summit/delta0/a13/08:02:50
+=== NAME  TestKnowledgeValidation
+    validation_test.go:262: correctness 44/44; substantive coverage 44/44; fired-rule coverage 26/26; explanation quality 44/44
+--- PASS: TestKnowledgeValidation (0.13s)
+    --- PASS: TestKnowledgeValidation/synthetic/F01/both_high (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F01/both_low (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F02/opposite_high (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F02/opposite_low (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F03/temperature_high (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F03/temperature_low (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F04/power_high (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F04/power_low (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F05/psu_high_component_high (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F06/missing_temperature (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F06/missing_power (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/F07/inside (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/S01/inside_positive (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/S02/both_positive (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/S03/inside_zero_outside_positive (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/S04/outside_zero_incomplete (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/S05/coverage_e_positive (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/C01/colocated (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/C02/same_witness (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/C03/same_channel_opposite_sign (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/C04/different_witness_times (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/C05/missing_witness (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/I01/equal (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/I02/overlap (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/I03/disjoint (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/I03/empty_if (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/I04/missing_hosts (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/D01/positive_transfer (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/D02/bi2_without_r (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/D03/unknown (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/D04/negative_one_vote (0.00s)
+    --- PASS: TestKnowledgeValidation/synthetic/D05/unpublished (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a12/08:02:40 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a13/08:02:40 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a11/08:10:30 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a12/08:10:30 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a02/08:15:50 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a16/09:14:20 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a01/08:08:20 (0.02s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a02/12:29:50 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta30/a12/08:02:50 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta30/a12/08:02:40 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a12/08:02:50 (0.00s)
+    --- PASS: TestKnowledgeValidation/summit/delta0/a13/08:02:50 (0.00s)
+PASS
+ok  	github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/knowledge	1.425s

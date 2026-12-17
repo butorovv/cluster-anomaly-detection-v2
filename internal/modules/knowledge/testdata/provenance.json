@@ -1,0 +1,22 @@
+{
+  "0": {
+    "archive": "../nir-rbi2-d2/series/g16-r1",
+    "sha256": {
+      "summary.json": "1a775a1de8c1cafc0558bc0adca424c3bc071cea06f7b7a596280db4ede7a5cd",
+      "raw.ndjson": "dccdda0fb913e3059839361aec8ff6b2356fa61e7b9973b3c96e2bd420df7027",
+      "temporal.ndjson": "70436de2a1ff0f40e2b22f85d41ae9c12aabca2e6d3abf15fd8f1425e14582f7",
+      "evidence.ndjson": "91403d489576acc01ff7f2308d41b7881f7d3d3279cee408b049a8527280e1ad",
+      "events.ndjson": "633a700c1980c8bc152dd57da8ec9d2d9885c2183c63fd6e3293945020f5e3d5"
+    }
+  },
+  "30": {
+    "archive": "../_worknotes/runtime-migration-audit/implementation/rbi2-checks/final-d2-delta30",
+    "sha256": {
+      "summary.json": "407609456a47bef69f1d95924e7182b15c9dd1934f4b15427e4dc7e1b7b9272c",
+      "raw.ndjson": "dccdda0fb913e3059839361aec8ff6b2356fa61e7b9973b3c96e2bd420df7027",
+      "temporal.ndjson": "636f7dd12c5d389d671b6f682ae282b78dacf5762e1dd7d1df3b2be817378d9b",
+      "evidence.ndjson": "dc31c33995719a8310c1b79880c0197a0054ac69b49ca7cb8c2e353148a3aab1",
+      "events.ndjson": "d529e25401038f2ce61364f9f3f06d75072bc86e09f9920dccb4a78b549c3b02"
+    }
+  }
+}

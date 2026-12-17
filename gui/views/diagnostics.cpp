@@ -87,6 +87,11 @@ Diagnostics::Diagnostics(QWidget *parent) : QWidget(parent)
     groups_->setAccessibleName(tr("Группа"));
     groups_->setFixedWidth(92);
     line->addWidget(groups_);
+    expert_ = new QPushButton(tr("Экспертное заключение"));
+    expert_->setObjectName("groupExpert");
+    expert_->setEnabled(false);
+    line->addWidget(expert_);
+    connect(expert_, &QPushButton::clicked, this, [this] { emit expertRequested(selectedGroup_, selectedTick_); });
     auto *journal = new QPushButton(tr("События группы ›"));
     journal->setObjectName("link");
     line->addWidget(journal);
@@ -239,6 +244,8 @@ void Diagnostics::refresh(const MonitorStore &store, const QDateTime &at, const 
         groups_->setCurrentIndex(groups_->findText(selectedGroup_));
     }
     const auto *tick = store.tickAt(selectedGroup_, at);
+    selectedTick_ = at;
+    expert_->setEnabled(!execution.isEmpty() && !selectedGroup_.isEmpty() && at.isValid());
     const auto &timeline = store.timeline(selectedGroup_);
     displayTick(tick, execution);
     showTopology(tick, timeline.isEmpty() ? nullptr : &timeline.last());

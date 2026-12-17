@@ -1,0 +1,803 @@
+[
+  {
+    "delta": 0,
+    "group": "a12",
+    "timestamp": "2022-01-18T08:02:40Z",
+    "rules": [
+      "C02",
+      "F03",
+      "I02"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "0e32fbdbe54e55d307a16deaa5893d0f38b7703f25d2a4a04c7ea4efbd78ba09",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a12",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T08:02:40Z",
+        "last_positive": "2022-01-18T08:02:40Z",
+        "closed": "2022-01-18T08:02:50Z",
+        "first_evidence": "2022-01-18T08:02:40Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:02:40Z",
+            "end": "2022-01-18T08:02:50Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n16",
+          "a12n17"
+        ],
+        "witness_hosts": [
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n15",
+          "a12n16",
+          "a12n17",
+          "a12n18"
+        ],
+        "if_simultaneous_max": 11,
+        "if_score_max": 0.6783150016028296,
+        "r_ratio_max": 1.1178570995525492,
+        "b_ratio_max": 0.761859164431207
+      }
+    ],
+    "scopes": {
+      "C02": "peer/a13",
+      "F03": "physical/a12n11/GPU",
+      "I02": "sets"
+    },
+    "priority_hosts": {
+      "I02": [
+        "a12n11"
+      ]
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a13",
+    "timestamp": "2022-01-18T08:02:40Z",
+    "rules": [
+      "F01"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "236f392579425b1a24e6c93dd3d5980069ab89bac162854eeaef9e7c10263e5c",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a13",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T08:02:40Z",
+        "last_positive": "2022-01-18T08:02:40Z",
+        "closed": "2022-01-18T08:02:50Z",
+        "first_evidence": "2022-01-18T08:02:40Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:02:40Z",
+            "end": "2022-01-18T08:02:50Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a13n01",
+          "a13n04",
+          "a13n05",
+          "a13n06",
+          "a13n07",
+          "a13n08",
+          "a13n09",
+          "a13n10",
+          "a13n11",
+          "a13n12",
+          "a13n13",
+          "a13n14",
+          "a13n15",
+          "a13n16",
+          "a13n18"
+        ],
+        "witness_hosts": [
+          "a13n01",
+          "a13n02",
+          "a13n04",
+          "a13n05",
+          "a13n06",
+          "a13n07",
+          "a13n08",
+          "a13n09",
+          "a13n10",
+          "a13n11",
+          "a13n12",
+          "a13n13",
+          "a13n14",
+          "a13n15",
+          "a13n16",
+          "a13n18"
+        ],
+        "if_simultaneous_max": 15,
+        "if_score_max": 0.6853140025007624,
+        "r_ratio_max": 1.1281906284189114,
+        "b_ratio_max": 0.9151476059023929
+      }
+    ],
+    "scopes": {
+      "F01": "physical/a13n14/GPU"
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a11",
+    "timestamp": "2022-01-18T08:10:30Z",
+    "rules": [
+      "C03",
+      "I01"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "41a5be6dfc023d1ccf22a1c8c68cbe6c49d3d55b6a80cf110784fa38f60f2691",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a11",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T08:10:30Z",
+        "last_positive": "2022-01-18T08:10:30Z",
+        "closed": "2022-01-18T08:10:40Z",
+        "first_evidence": "2022-01-18T08:10:30Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:10:30Z",
+            "end": "2022-01-18T08:10:40Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a11n17",
+          "a11n18"
+        ],
+        "witness_hosts": [
+          "a11n17",
+          "a11n18"
+        ],
+        "if_simultaneous_max": 2,
+        "if_score_max": 0.6689941691917807,
+        "r_ratio_max": 1.0435046555981262,
+        "b_ratio_max": 0.9923809187101966
+      }
+    ],
+    "scopes": {
+      "C03": "peer/a12",
+      "I01": "sets"
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a12",
+    "timestamp": "2022-01-18T08:10:30Z",
+    "rules": [
+      "C03"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "49784bacc58227e85740cf9b6ec5ec34c8ef022f08ab52b123b1cf42ac527326",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a12",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T08:10:30Z",
+        "last_positive": "2022-01-18T08:10:30Z",
+        "closed": "2022-01-18T08:10:40Z",
+        "first_evidence": "2022-01-18T08:10:30Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:10:30Z",
+            "end": "2022-01-18T08:10:40Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a12n01",
+          "a12n02",
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n12",
+          "a12n13",
+          "a12n14",
+          "a12n15",
+          "a12n16",
+          "a12n17",
+          "a12n18"
+        ],
+        "witness_hosts": [
+          "a12n01",
+          "a12n02",
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n12",
+          "a12n13",
+          "a12n14",
+          "a12n15",
+          "a12n16",
+          "a12n17",
+          "a12n18"
+        ],
+        "if_simultaneous_max": 18,
+        "if_score_max": 0.689415161705107,
+        "r_ratio_max": 1.117856827074211,
+        "b_ratio_max": 0.9048528188273285
+      }
+    ],
+    "scopes": {
+      "C03": "peer/a11"
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a02",
+    "timestamp": "2022-01-18T08:15:50Z",
+    "rules": [
+      "I03"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "268e9d348e52648fd958cd7614baf7068bdfedd45ec4bbbd20f0f9578f612a01",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a02",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T08:15:50Z",
+        "last_positive": "2022-01-18T08:15:50Z",
+        "closed": "2022-01-18T08:16:00Z",
+        "first_evidence": "2022-01-18T08:15:50Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:15:50Z",
+            "end": "2022-01-18T08:16:00Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a02n05",
+          "a02n15",
+          "a02n17"
+        ],
+        "witness_hosts": [
+          "a02n05",
+          "a02n10",
+          "a02n15",
+          "a02n17",
+          "a02n18"
+        ],
+        "if_simultaneous_max": 3,
+        "if_score_max": 0.7473125676652075,
+        "r_ratio_max": 1.0205321681695527,
+        "b_ratio_max": 0.7286423333755622
+      }
+    ],
+    "scopes": {
+      "I03": "sets"
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a16",
+    "timestamp": "2022-01-18T09:14:20Z",
+    "rules": [
+      "S01",
+      "D02"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "e9400f6e1f953e5faf5f1457c30aa199fd850a5c7e48ca2f2bfc13cec07e835e",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a16",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T09:14:20Z",
+        "last_positive": "2022-01-18T09:14:20Z",
+        "closed": "2022-01-18T09:14:30Z",
+        "first_evidence": "2022-01-18T09:14:20Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T09:14:20Z",
+            "end": "2022-01-18T09:14:30Z",
+            "votes": "B+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a16n09",
+          "a16n16"
+        ],
+        "witness_hosts": [
+          "a16n09",
+          "a16n16"
+        ],
+        "if_simultaneous_max": 2,
+        "if_score_max": 0.640057795512789,
+        "r_ratio_max": 0.7438596758926119,
+        "b_ratio_max": 1.5514136129088238
+      }
+    ],
+    "scopes": {
+      "S01": "space",
+      "D02": "decision"
+    },
+    "priority_hosts": {
+      "D02": [
+        "a16n09",
+        "a16n16"
+      ]
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a01",
+    "timestamp": "2022-01-18T08:08:20Z",
+    "rules": [
+      "D02"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "64075d6b8fe68c8496506d05f3c52f276dac84bdbe65436541489a687bc16c00",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a01",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T08:08:20Z",
+        "last_positive": "2022-01-18T08:08:20Z",
+        "closed": "2022-01-18T08:08:30Z",
+        "first_evidence": "2022-01-18T08:08:20Z",
+        "duration_seconds": 10,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 1,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:08:20Z",
+            "end": "2022-01-18T08:08:30Z",
+            "votes": "B+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a01n01",
+          "a01n02",
+          "a01n03",
+          "a01n04",
+          "a01n05",
+          "a01n07",
+          "a01n08",
+          "a01n09",
+          "a01n10",
+          "a01n11",
+          "a01n12",
+          "a01n13",
+          "a01n15",
+          "a01n17",
+          "a01n18"
+        ],
+        "witness_hosts": [
+          "a01n01",
+          "a01n02",
+          "a01n03",
+          "a01n04",
+          "a01n05",
+          "a01n07",
+          "a01n08",
+          "a01n09",
+          "a01n10",
+          "a01n11",
+          "a01n12",
+          "a01n13",
+          "a01n15",
+          "a01n17",
+          "a01n18"
+        ],
+        "if_simultaneous_max": 15,
+        "if_score_max": 0.6467201573952981,
+        "r_ratio_max": 0.954673962875345,
+        "b_ratio_max": 1.1052943726092588
+      }
+    ],
+    "scopes": {
+      "D02": "decision"
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a02",
+    "timestamp": "2022-01-18T12:29:50Z",
+    "rules": [
+      "F02",
+      "F06"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "ad6773357c700e4c72f54860b2456c13fbbf960b434fbb4960140e69263fe9cb",
+        "run_id": "845af471d9ec5b8a503f09bb1395486cbe1658d8cb9786d94f1d6b4e6e5688ae",
+        "kernel_config_id": "b44f95bee95d00b908b30de77d89d8ae56c2a6a8a40d9d8fc8a508413b17da87",
+        "group": "a02",
+        "delta_seconds": 0,
+        "detected": "2022-01-18T12:25:40Z",
+        "last_positive": "2022-01-18T12:30:50Z",
+        "closed": "2022-01-18T12:31:00Z",
+        "first_evidence": "2022-01-18T12:25:40Z",
+        "duration_seconds": 320,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 32,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T12:25:40Z",
+            "end": "2022-01-18T12:29:40Z",
+            "votes": "R+B"
+          },
+          {
+            "start": "2022-01-18T12:29:40Z",
+            "end": "2022-01-18T12:29:50Z",
+            "votes": "R+B+I2"
+          },
+          {
+            "start": "2022-01-18T12:29:50Z",
+            "end": "2022-01-18T12:30:40Z",
+            "votes": "R+B"
+          },
+          {
+            "start": "2022-01-18T12:30:40Z",
+            "end": "2022-01-18T12:30:50Z",
+            "votes": "R+B+I2"
+          },
+          {
+            "start": "2022-01-18T12:30:50Z",
+            "end": "2022-01-18T12:31:00Z",
+            "votes": "R+B"
+          }
+        ],
+        "rb_subspans": [
+          {
+            "start": "2022-01-18T12:25:40Z",
+            "end": "2022-01-18T12:31:00Z",
+            "historical_event_id": "9eb62a3e1ae0b045f1a303f27e67d278b312e123dd93cfa37a23cf22e1526d4c",
+            "historical_run_id": "70bd4e3d0d926bc49d6d36aacc9c3d66d1ba9a7817d4bb7fa908225aaf63853f"
+          }
+        ],
+        "new_disjoint_from_rb": false,
+        "if_hosts": [
+          "a02n01",
+          "a02n02",
+          "a02n03",
+          "a02n04",
+          "a02n05",
+          "a02n06",
+          "a02n07",
+          "a02n08",
+          "a02n11",
+          "a02n12",
+          "a02n13",
+          "a02n14",
+          "a02n15",
+          "a02n16",
+          "a02n17",
+          "a02n18"
+        ],
+        "witness_hosts": [
+          "a02n01",
+          "a02n02",
+          "a02n03",
+          "a02n04",
+          "a02n05",
+          "a02n06",
+          "a02n07",
+          "a02n08",
+          "a02n09",
+          "a02n10",
+          "a02n12",
+          "a02n13",
+          "a02n14",
+          "a02n15",
+          "a02n16",
+          "a02n17",
+          "a02n18"
+        ],
+        "if_simultaneous_max": 14,
+        "if_score_max": 0.7518752931165151,
+        "r_ratio_max": 152.06211853026264,
+        "b_ratio_max": 10.471706134877348
+      }
+    ],
+    "scopes": {
+      "F02": "physical/a02n10/GPU",
+      "F06": "physical/a02n09/GPU"
+    }
+  },
+  {
+    "delta": 30,
+    "group": "a12",
+    "timestamp": "2022-01-18T08:02:50Z",
+    "rules": [
+      "D01"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "44799679514a95c3812b9b50a4525a4446986bb22fcc4a6897eede764d10a6a2",
+        "run_id": "7856d710b43c2cac024b31b145cd6f812d3069bbb2683b9b7372d97570fac9db",
+        "kernel_config_id": "f2d025aa4b626b130edfd231d46e3d5de101e96819572527e22ad4b686764b16",
+        "group": "a12",
+        "delta_seconds": 30,
+        "detected": "2022-01-18T08:02:40Z",
+        "last_positive": "2022-01-18T08:03:10Z",
+        "closed": "2022-01-18T08:03:20Z",
+        "first_evidence": "2022-01-18T08:02:40Z",
+        "duration_seconds": 40,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 4,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:02:40Z",
+            "end": "2022-01-18T08:03:20Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n16",
+          "a12n17"
+        ],
+        "witness_hosts": [
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n15",
+          "a12n16",
+          "a12n17",
+          "a12n18"
+        ],
+        "if_simultaneous_max": 11,
+        "if_score_max": 0.6783150016028296,
+        "r_ratio_max": 1.1178570995525492,
+        "b_ratio_max": 0.761859164431207
+      }
+    ],
+    "scopes": {
+      "D01": "decision"
+    }
+  },
+  {
+    "delta": 30,
+    "group": "a12",
+    "timestamp": "2022-01-18T08:02:40Z",
+    "rules": [
+      "C02"
+    ],
+    "forbidden": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05"
+    ],
+    "vote": "positive",
+    "event": [
+      {
+        "version": "group-rbi2-v1",
+        "id": "44799679514a95c3812b9b50a4525a4446986bb22fcc4a6897eede764d10a6a2",
+        "run_id": "7856d710b43c2cac024b31b145cd6f812d3069bbb2683b9b7372d97570fac9db",
+        "kernel_config_id": "f2d025aa4b626b130edfd231d46e3d5de101e96819572527e22ad4b686764b16",
+        "group": "a12",
+        "delta_seconds": 30,
+        "detected": "2022-01-18T08:02:40Z",
+        "last_positive": "2022-01-18T08:03:10Z",
+        "closed": "2022-01-18T08:03:20Z",
+        "first_evidence": "2022-01-18T08:02:40Z",
+        "duration_seconds": 40,
+        "confirmation_delay_seconds": 0,
+        "positive_ticks": 4,
+        "closure_reason": "negative",
+        "right_censored_by_missing": false,
+        "right_censored_by_window": false,
+        "left_censored_by_window": false,
+        "vote_segments": [
+          {
+            "start": "2022-01-18T08:02:40Z",
+            "end": "2022-01-18T08:03:20Z",
+            "votes": "R+I2"
+          }
+        ],
+        "rb_subspans": [],
+        "new_disjoint_from_rb": true,
+        "if_hosts": [
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n16",
+          "a12n17"
+        ],
+        "witness_hosts": [
+          "a12n03",
+          "a12n04",
+          "a12n05",
+          "a12n06",
+          "a12n07",
+          "a12n08",
+          "a12n09",
+          "a12n10",
+          "a12n11",
+          "a12n15",
+          "a12n16",
+          "a12n17",
+          "a12n18"
+        ],
+        "if_simultaneous_max": 11,
+        "if_score_max": 0.6783150016028296,
+        "r_ratio_max": 1.1178570995525492,
+        "b_ratio_max": 0.761859164431207
+      }
+    ],
+    "scopes": {
+      "C02": "peer/a13"
+    }
+  },
+  {
+    "delta": 0,
+    "group": "a12",
+    "timestamp": "2022-01-18T08:02:50Z",
+    "rules": [],
+    "forbidden": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05"
+    ],
+    "vote": "negative"
+  },
+  {
+    "delta": 0,
+    "group": "a13",
+    "timestamp": "2022-01-18T08:02:50Z",
+    "rules": [],
+    "forbidden": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05"
+    ],
+    "vote": "negative"
+  }
+]

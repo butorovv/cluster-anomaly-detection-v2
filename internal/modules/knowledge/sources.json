@@ -1,0 +1,12 @@
+[
+  {"id":"d1","statement":"Узловой q99 абсолютного отклонения от медианы — описательная граница D1 с заданным методом nearest rank. Нулевая или несовместимая граница не даёт оценки.","reference":"scripts/knowledge/calibrate_d1.py и d1-reference.json"},
+  {"id":"channels","statement":"Суммарные мощности GPU и CPU сопоставляются со своими агрегированными температурами на одном узле и такте. AC PSU описывает весь узел.","reference":"internal/modules/detection/group/model.go, HostChannels"},
+  {"id":"r","statement":"Положительный исходный R локализует знаковое отклонение по одному каналу на определяющей паре и её свидетелях.","reference":"internal/modules/detection/group/model.go, GroupProfile.R"},
+  {"id":"if","statement":"Сравнение с R использует локальные известные IF-решения на такте R. I2 требует решения для всех 18 узлов группы.","reference":"internal/modules/detection/group/i2.go, EvaluateI2"},
+  {"id":"space","statement":"s и outside_s описывают доли положительных среди доступных IF; e — их разность. Состав и покрытие определяют пределы пространственного заключения.","reference":"internal/modules/detection/group/offline.go, AnnotateOutside"},
+  {"id":"coverage","statement":"Отсутствие результата, пропуск наблюдения и отрицательное решение имеют разный смысл.","reference":"internal/modules/detection/group/types.go и internal/modules/events/repository/postgres/query.go"},
+  {"id":"votes","statement":"Экспертный вывод использует исходные состояния и итог R/B/I2 зарегистрированного execution.","reference":"internal/modules/detection/group/rbi2_temporal.go, VoteRBI2"},
+  {"id":"ttl","statement":"При δ > 0 положительный голос может использовать исходные наблюдения предыдущего такта. Время определяется по witness_time.","reference":"internal/modules/detection/group/rbi2_temporal.go, RBI2Engine.Step"},
+  {"id":"events","statement":"События сопоставляются внутри execution по общему положительному такту, с отдельным учётом времени их R-свидетельств.","reference":"internal/modules/detection/group/rbi2_event.go, RBI2Evidence и RBI2Event"},
+  {"id":"interpretation","statement":"Совпадение статистических отклонений задаёт направление проверки. Для физической причины и изменения нагрузки требуются дополнительные свидетельства.","reference":"docs/spec/FINAL_TZ_KR_Distributed_Group_Anomaly_Detection_V2.md, разделы 3 и 6"}
+]

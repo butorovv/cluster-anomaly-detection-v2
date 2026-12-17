@@ -4,6 +4,7 @@
 #include "src/style.h"
 #include "views/dashboard.h"
 #include "views/diagnostics.h"
+#include "views/expertconclusion.h"
 #include "views/historybar.h"
 #include "views/nodeview.h"
 #include "widgets/utcrange.h"
@@ -11,9 +12,13 @@
 
 #include <QComboBox>
 #include <QLabel>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QScrollBar>
+#include <QSortFilterProxyModel>
 #include <QStackedWidget>
+#include <QTabWidget>
 #include <QStyleFactory>
 #include <QTableView>
 #include <QTcpServer>
@@ -65,6 +70,226 @@ private slots:
     {
         QApplication::setStyle(QStyleFactory::create("Fusion"));
         qApp->setStyleSheet(v2::style());
+    }
+
+    void expertDialogDropsStaleResponseAndRendersTrace()
+    {
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        int requests = 0;
+        connect(&server, &QTcpServer::newConnection, this, [&] {
+            auto *socket = server.nextPendingConnection();
+            connect(socket, &QTcpSocket::readyRead, this, [&, socket] {
+                const auto request = socket->readAll();
+                if (!request.startsWith("GET /v1/knowledge/conclusion?")) return;
+                ++requests;
+                if (request.contains("group_id=a01")) return; // Hold the old selection until it is cancelled.
+                const bool unknown = request.contains("group_id=a03");
+                QJsonArray findings{QJsonObject{{"rule_id", "I04"}, {"scope", "sets"}, {"subject", "a02"},
+                    {"summary", "cannot compare"}, {"recommendation", "check IF"}, {"priority_hosts", QJsonArray{"a02n01"}},
+                    {"evidence_ids", QJsonArray{"E01"}}}};
+                for (int i = 0; i < 10; ++i)
+                    findings.append(QJsonObject{{"rule_id", "F06"}, {"scope", QString("physical/%1").arg(i)},
+                        {"subject", "missing channel"}, {"summary", "unavailable input"}, {"recommendation", "check IF"}});
+                const auto body = QJsonDocument(QJsonObject{
+                    {"rules_version", "test-version"},
+                    {"context", QJsonObject{{"execution_id", execution}, {"group", unknown ? "a03" : "a02"},
+                        {"tick", last}, {"delta_seconds", 30}, {"vote", unknown ? "unknown" : "positive"}}},
+                    {"situation", "selected situation"}, {"reasons", QJsonArray{"missing input"}},
+                    {"findings", findings},
+                    {"evidence", QJsonArray{QJsonObject{{"id", "E01"}, {"group", "a02"}, {"tick", last}, {"summary", "readings"}}}},
+                    {"trace", QJsonArray{QJsonObject{{"rule_id", "I04"}, {"scope", "sets"}, {"fact", "set_relation"},
+                        {"evidence_ids", QJsonArray{"E01"}}, {"checks", QJsonArray{QJsonObject{{"fact", "comparable"},
+                            {"expected", "no"}, {"actual", "no"}, {"passed", true}}}}}}},
+                }).toJson(QJsonDocument::Compact);
+                socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
+                              + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                socket->disconnectFromHost();
+            });
+        });
+        ExpertConclusion dialog;
+        const QUrl base(QString("http://127.0.0.1:%1").arg(server.serverPort()));
+        dialog.request(base, execution, "a01", readTime(first));
+        dialog.open();
+        QTRY_COMPARE(requests, 1);
+        dialog.request(base, execution, "a02", readTime(last));
+        QTRY_VERIFY(dialog.findChild<QLabel *>("expertSituation")->text().contains("selected situation"));
+        QCOMPARE(requests, 2);
+        QVERIFY(dialog.findChild<QLabel *>("expertContext")->text().contains("a02"));
+        QVERIFY(dialog.findChild<QLabel *>("expertReasons")->text().contains("missing input"));
+        QVERIFY(dialog.findChild<QLabel *>("expertContext")->text().contains("30"));
+        auto *pages = dialog.findChild<QStackedWidget *>("expertPages");
+        QCOMPARE(pages->count(), 2);
+        QVERIFY(!dialog.findChild<QTabWidget *>());
+        QVERIFY(dialog.findChildren<QDialog *>().isEmpty());
+        auto *overview = dialog.findChild<QScrollArea *>("expertOverview");
+        auto *back = dialog.findChild<QPushButton *>("expertBack");
+        auto *close = dialog.findChild<QPushButton *>("expertClose");
+        const auto entries = overview->findChildren<QPushButton *>("expertMore");
+        QCOMPARE(entries.size(), 11);
+        QVERIFY(!entries.first()->accessibleName().isEmpty());
+        dialog.resize(510, 390);
+        QTRY_VERIFY(overview->verticalScrollBar()->maximum() > 0);
+        overview->ensureWidgetVisible(entries.last());
+        const int position = overview->verticalScrollBar()->value();
+        entries.last()->click();
+        QCOMPARE(pages->currentIndex(), 1);
+        QVERIFY(!hasLabel(*pages->currentWidget(), "readings"));
+        back->click();
+        QCOMPARE(pages->currentIndex(), 0);
+        QCOMPARE(overview->verticalScrollBar()->value(), position);
+        QCOMPARE(dialog.focusWidget(), entries.last());
+        entries.first()->click();
+        QVERIFY(hasLabel(*pages->currentWidget(), QStringLiteral("Вывод и рекомендация")));
+        QVERIFY(hasLabel(*pages->currentWidget(), "check IF"));
+        QVERIFY(!hasLabel(*pages->currentWidget(), "E01"));
+        QVERIFY(!hasLabel(*pages->currentWidget(), "readings"));
+        auto *trace = dialog.findChild<QPlainTextEdit *>("expertTrace");
+        auto *technical = dialog.findChild<QPushButton *>("expertTechnical");
+        QVERIFY(!trace->isVisible() && trace->document()->isEmpty());
+        technical->click();
+        QVERIFY(trace->isVisible());
+        QVERIFY(trace->toPlainText().contains("I04") && trace->toPlainText().contains("E01"));
+        QVERIFY(trace->toPlainText().contains("comparable"));
+        QVERIFY(trace->toPlainText().contains("readings") && trace->toPlainText().contains("a02n01"));
+        technical->click();
+        QVERIFY(!trace->isVisible());
+        QCOMPARE(requests, 2);
+        technical->setFocus();
+        QTest::keyClick(technical, Qt::Key_Escape);
+        QVERIFY(!dialog.isVisible());
+        dialog.open();
+        QCOMPARE(pages->currentIndex(), 1);
+        close->click();
+        QVERIFY(!dialog.isVisible());
+        dialog.open();
+        QVERIFY(dialog.close());
+        QVERIFY(!dialog.isVisible());
+        QCOMPARE(requests, 2);
+        dialog.request(base, execution, "a03", readTime(last));
+        dialog.open();
+        auto *status = dialog.findChild<QLabel *>("expertStatus");
+        QTRY_COMPARE(status->text(), QStringLiteral("Неопределённый итог"));
+        QCOMPARE(pages->currentIndex(), 0);
+        QCOMPARE(requests, 3);
+    }
+
+    void expertConclusionInSavedSummitJournal()
+    {
+        const auto root = qEnvironmentVariable("CAD_KNOWLEDGE_HISTORY_ROOT");
+        if (root.isEmpty()) QSKIP("CAD_KNOWLEDGE_HISTORY_ROOT is required for the saved Summit GUI test");
+        QTemporaryDir profile;
+        QVERIFY(profile.isValid());
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, profile.path());
+        QCoreApplication::setOrganizationName("ClusterMonitorExpertTest");
+        const auto runs = readManagedRuns(root, 18086, 1000);
+        QCOMPARE(runs.size(), 1);
+        QVERIFY(runs.first().snapshot);
+        MainWindow window(runs.first().connection, {}, runs);
+        window.configureArchiveApi(QUrl(qEnvironmentVariable("CAD_KNOWLEDGE_HISTORY_API")));
+        window.show();
+        auto *pages = window.findChild<QStackedWidget *>("mainPages");
+        auto *open = findButton(*pages->currentWidget(), QStringLiteral("Открыть ›"));
+        QVERIFY(open);
+        open->click();
+        emit window.findChild<Dashboard *>()->journalSelected();
+        auto *events = window.findChild<Events *>();
+        auto *table = events->findChild<QTableView *>("journalTable");
+        QTRY_VERIFY_WITH_TIMEOUT(table->model()->rowCount() > 0, 10000);
+        const auto id = qEnvironmentVariable("CAD_KNOWLEDGE_HISTORY_EVENT");
+        auto *sorted = qobject_cast<QSortFilterProxyModel *>(table->model());
+        QVERIFY(sorted);
+        auto *eventModel = dynamic_cast<EventTable *>(sorted->sourceModel());
+        QVERIFY(eventModel);
+        const int row = eventModel->rowOf(id);
+        QVERIFY(row >= 0);
+        table->setCurrentIndex(sorted->mapFromSource(eventModel->index(row, 0)));
+        auto *button = events->findChild<QPushButton *>("eventExpert");
+        QTRY_VERIFY(button->isEnabled());
+        button->click();
+        auto *dialog = window.findChild<ExpertConclusion *>("expertConclusion");
+        QVERIFY(dialog);
+        const auto details = [dialog](const QString &title) -> QPushButton * {
+            for (auto *button : dialog->findChildren<QPushButton *>("expertMore"))
+                if (button->accessibleName().contains(title)) return button;
+            return nullptr;
+        };
+        const auto hasCell = [dialog](const QString &fragment) {
+            for (auto *table : dialog->findChildren<QTableView *>("expertEvidenceTable"))
+                for (int row = 0; row < table->model()->rowCount(); ++row)
+                    for (int col = 0; col < table->model()->columnCount(); ++col)
+                        if (table->model()->index(row, col).data().toString().contains(fragment)) return true;
+            return false;
+        };
+        const auto sets = QStringLiteral("Частичное совпадение R и IF");
+        const auto peer = QStringLiteral("Согласованное межгрупповое отклонение R");
+        const auto physical = QStringLiteral("Температура GPU ниже диапазона D1");
+        QTRY_VERIFY_WITH_TIMEOUT(details(sets) && details(peer) && details(physical), 10000);
+        QVERIFY(hasLabel(*dialog, QStringLiteral("Температурных отклонений — 3")));
+        QVERIFY(hasLabel(*dialog, QStringLiteral("Приоритет — a12n11")));
+        const auto actions = dialog->findChildren<QLabel *>("expertAction");
+        QVERIFY(!actions.isEmpty());
+        for (qsizetype i = 0; i < actions.size(); ++i) {
+            QVERIFY(actions[i]->text().startsWith(QString("%1. ").arg(i + 1)));
+            QVERIFY(!actions[i]->text().contains(QStringLiteral("обеих групп")));
+            QVERIFY(!actions[i]->text().contains(QStringLiteral("этого узла")));
+        }
+        dialog->findChild<QPushButton *>("expertRunInfo")->click();
+        QVERIFY(hasLabel(*dialog, id));
+        dialog->findChild<QPushButton *>("expertRunInfo")->click();
+        auto *back = dialog->findChild<QPushButton *>("expertBack");
+        details(sets)->click();
+        QVERIFY(hasCell(QStringLiteral("Оба метода")) && hasCell("a12n11"));
+        QVERIFY(hasCell("a12n15") && hasCell("a12n03"));
+        const auto *nodeTable = dialog->findChild<QTableView *>("expertEvidenceTable")->model();
+        QCOMPARE(nodeTable->columnCount(), 3);
+        QCOMPARE(nodeTable->index(0, 1).data().toString(), QStringLiteral("1"));
+        QVERIFY(hasLabel(*dialog, QStringLiteral("Канал R — Средняя температура GPU")));
+        dialog->findChild<QPushButton *>("expertTechnical")->click();
+        const auto *setsTrace = dialog->findChild<QPlainTextEdit *>("expertTrace");
+        QVERIFY(setsTrace->toPlainText().contains("a12n15") && setsTrace->toPlainText().contains("a12n03"));
+        back->click();
+        details(physical)->click();
+        QVERIFY(hasCell("a12n11") && hasCell(QStringLiteral("Ниже границы")));
+        QVERIFY(!hasCell("E04") && hasLabel(*dialog, QStringLiteral("Суммарная мощность GPU")));
+        QVERIFY(hasCell(QStringLiteral("В диапазоне")) && hasCell("366,80"));
+        QVERIFY(hasLabel(*dialog, QStringLiteral("статистический диапазон по опорным данным")));
+        auto *measurement = dialog->findChild<QTableView *>("expertEvidenceTable")->model();
+        QVERIFY(measurement->headerData(0, Qt::Horizontal, Qt::TextAlignmentRole).toInt() & Qt::AlignLeft);
+        QVERIFY(measurement->headerData(2, Qt::Horizontal, Qt::TextAlignmentRole).toInt() & Qt::AlignRight);
+        dialog->findChild<QPushButton *>("expertTechnical")->click();
+        const auto *physicalTrace = dialog->findChild<QPlainTextEdit *>("expertTrace");
+        QVERIFY(physicalTrace->toPlainText().contains("gpu_total_W") && physicalTrace->toPlainText().contains("median_d1"));
+        QVERIFY(hasLabel(*dialog, "08:02:40"));
+        back->click();
+        details(peer)->click();
+        QVERIFY(hasCell("a13") && hasCell("a16") && hasCell("a13n02") && hasCell("a16n10"));
+        const auto *peerTable = dialog->findChild<QTableView *>("expertEvidenceTable")->model();
+        QCOMPARE(peerTable->rowCount(), 5);
+        QCOMPARE(peerTable->columnCount(), 3);
+        QCOMPARE(peerTable->headerData(1, Qt::Horizontal).toString(), QStringLiteral("Число узлов R"));
+        QVERIFY(hasLabel(*dialog, QStringLiteral("Критерий — R")));
+        QVERIFY(hasLabel(*dialog, QStringLiteral("Направление — Ниже опорного значения")));
+        QVERIFY(hasLabel(*dialog, QStringLiteral("Всего узлов-свидетелей R — 13")));
+        QVERIFY(!hasLabel(*dialog, "C01") && !hasCell("E10"));
+        dialog->findChild<QPushButton *>("expertTechnical")->click();
+        const auto *trace = dialog->findChild<QPlainTextEdit *>("expertTrace");
+        QVERIFY(trace->isVisible());
+        for (const auto &scope : {"peer/a13", "peer/a14", "peer/a15", "peer/a16"}) {
+            QVERIFY(trace->toPlainText().contains(QString("C01 · %1").arg(scope)));
+            QVERIFY(trace->toPlainText().contains(QString("C02 · %1").arg(scope)));
+        }
+        QVERIFY(!trace->toPlainText().contains("I02"));
+
+        dialog->reject();
+        findButton(*events, QStringLiteral("Открыть в диагностике"))->click();
+        auto *groupButton = window.findChild<QPushButton *>("groupExpert");
+        QTRY_VERIFY(groupButton->isVisible() && groupButton->isEnabled());
+        groupButton->click();
+        QTRY_VERIFY_WITH_TIMEOUT(details(sets) && details(sets)->isVisible(), 10000);
+        details(sets)->click();
+        QVERIFY(hasLabel(*dialog, "a12n11"));
     }
 
     void viewNavigationAndModeLabel()

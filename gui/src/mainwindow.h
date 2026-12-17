@@ -15,6 +15,7 @@ class QScrollArea;
 class QVBoxLayout;
 class Dashboard;
 class Diagnostics;
+class ExpertConclusion;
 class HistoryBar;
 class NodeView;
 class QPushButton;
@@ -75,6 +76,7 @@ private:
     void refreshManagedRuns();
     void launchRun(bool online);
     void connectRun(const ReviewRun &run);
+    void openExpert(const QString &group, const QDateTime &tick, const QString &event = {});
 
     QSettings preferences_;
     Poller poller_;
@@ -90,6 +92,8 @@ private:
     bool submitting_ = false;
     QString assets_, managedRoot_, powershell_, catalogVersion_;
     QString pendingExport_;
+    QUrl archiveApi_ = QUrl(QStringLiteral("http://127.0.0.1:18087"));
+    ExpertConclusion *expert_ = nullptr;
     static constexpr int managedPort_ = 18086;
     Section section_ = Home;
     QLabel *connection_;

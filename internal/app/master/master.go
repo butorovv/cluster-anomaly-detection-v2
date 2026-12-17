@@ -10,6 +10,7 @@ import (
 	"github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/events/delivery/resulttransport"
 	repo "github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/events/repository/postgres"
 	"github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/events/usecase"
+	"github.com/butorovv/cluster-anomaly-detection-v2/internal/modules/knowledge"
 	"github.com/butorovv/cluster-anomaly-detection-v2/internal/platform/observability"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"io"
@@ -98,6 +99,11 @@ func RunCLI(ctx context.Context, args []string, stderr io.Writer) error {
 	ctx, cancelRuntime := context.WithCancel(ctx)
 	defer cancelRuntime()
 	log := slog.New(slog.NewJSONHandler(stderr, nil))
+	expert, err := knowledge.New()
+	if err != nil {
+		return fmt.Errorf("load expert knowledge: %w", err)
+	}
+	conclusion := knowledge.Handler(store, expert, log)
 	for _, name := range []string{"master_accepted", "master_duplicates", "master_rejected", "master_conflicts"} {
 		metrics.Add(name, 0)
 	}
@@ -139,6 +145,10 @@ func RunCLI(ctx context.Context, args []string, stderr io.Writer) error {
 		publication = telemetryarchive.PublicationHandler(pool)
 	}
 	handler := http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
+		if q.URL.Path == knowledge.ConclusionPath {
+			conclusion.ServeHTTP(w, q)
+			return
+		}
 		if publication != nil && q.URL.Path == "/v1/telemetry/publication" {
 			publication.ServeHTTP(w, q)
 			return

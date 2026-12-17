@@ -3,6 +3,7 @@
 #include "views/dashboard.h"
 #include "views/diagnostics.h"
 #include "views/events.h"
+#include "views/expertconclusion.h"
 #include "views/historybar.h"
 #include "views/launchdialog.h"
 #include "views/nodeview.h"
@@ -491,6 +492,10 @@ QWidget *MainWindow::buildWorkspace()
     };
     connect(dashboard_, &Dashboard::eventSelected, this, openEvent);
     connect(events_, &Events::eventSelected, this, openEvent);
+    connect(events_, &Events::expertRequested, this, &MainWindow::openExpert);
+    connect(diagnostics_, &Diagnostics::expertRequested, this, [this](const QString &group, const QDateTime &tick) {
+        openExpert(group, tick);
+    });
     connect(dashboard_, &Dashboard::journalSelected, this, [this] { showJournal(); });
     connect(diagnostics_, &Diagnostics::journalSelected, this, &MainWindow::showJournal);
     connect(diagnostics_, &Diagnostics::nodeSelected, this, [this](const QString &node) {
@@ -512,7 +517,20 @@ void MainWindow::configurePhysicalArchive(const QString &assets)
     assets_ = assets;
 }
 
-void MainWindow::configureArchiveApi(const QUrl &url) { node_->configure(url); }
+void MainWindow::configureArchiveApi(const QUrl &url)
+{
+    archiveApi_ = url;
+    node_->configure(url);
+}
+
+void MainWindow::openExpert(const QString &group, const QDateTime &tick, const QString &event)
+{
+    if (!hasRun_ || !tick.isValid()) return;
+    if (!expert_) expert_ = new ExpertConclusion(this);
+    const auto base = current_.snapshot ? archiveApi_ : current_.connection.masterUrl;
+    expert_->request(base, current_.connection.execution, group, tick, event);
+    expert_->open();
+}
 
 void MainWindow::configureManagedRuns(const QString &root, const QString &powershell)
 {
@@ -636,6 +654,7 @@ void MainWindow::openRun(const ReviewRun &run, Section section)
     pendingExport_.clear();
     const auto key = runKey(run);
     const bool different = !hasRun_ || key != runKey(current_);
+    if (different && expert_) expert_->reject();
     if (different && hasRun_) {
         auto previous = workspaceContext();
         if (!previous.at.isValid() && pendingTimeline_.at.isValid()) {

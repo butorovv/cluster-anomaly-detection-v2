@@ -1,0 +1,468 @@
+[
+  {
+    "name": "both_high",
+    "rule": "F01",
+    "facts": {
+      "kind": "physical",
+      "both_outside": "yes",
+      "same_sign": "yes"
+    },
+    "recommendation": "Сопоставьте оба ряда",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "both_low",
+    "rule": "F01",
+    "facts": {
+      "kind": "physical",
+      "both_outside": "yes",
+      "same_sign": "yes",
+      "temperature": "down",
+      "power": "down"
+    },
+    "recommendation": "Сопоставьте оба ряда",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "opposite_high",
+    "rule": "F02",
+    "facts": {
+      "kind": "physical",
+      "both_outside": "yes",
+      "same_sign": "no",
+      "temperature": "up",
+      "power": "down"
+    },
+    "recommendation": "Сверьте синхронность",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "opposite_low",
+    "rule": "F02",
+    "facts": {
+      "kind": "physical",
+      "both_outside": "yes",
+      "same_sign": "no",
+      "temperature": "down",
+      "power": "up"
+    },
+    "recommendation": "Сверьте синхронность",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "temperature_high",
+    "rule": "F03",
+    "facts": {
+      "kind": "physical",
+      "power": "within",
+      "temperature": "up"
+    },
+    "recommendation": "Начните с температуры",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "temperature_low",
+    "rule": "F03",
+    "facts": {
+      "kind": "physical",
+      "power": "within",
+      "temperature": "down"
+    },
+    "recommendation": "Начните с температуры",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "power_high",
+    "rule": "F04",
+    "facts": {
+      "kind": "physical",
+      "temperature": "within",
+      "power": "up"
+    },
+    "recommendation": "Начните с ряда мощности",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "power_low",
+    "rule": "F04",
+    "facts": {
+      "kind": "physical",
+      "temperature": "within",
+      "power": "down"
+    },
+    "recommendation": "Начните с ряда мощности",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "psu_high_component_high",
+    "rule": "F05",
+    "facts": {
+      "kind": "psu",
+      "psu_outside": "yes",
+      "component_outside": "yes"
+    },
+    "recommendation": "Сопоставьте PSU",
+    "sources": [
+      "d1",
+      "channels"
+    ]
+  },
+  {
+    "name": "missing_temperature",
+    "rule": "F06",
+    "facts": {
+      "kind": "physical",
+      "temperature": "unavailable"
+    },
+    "recommendation": "Проверьте указанные канал",
+    "sources": [
+      "d1",
+      "coverage"
+    ]
+  },
+  {
+    "name": "missing_power",
+    "rule": "F06",
+    "facts": {
+      "kind": "physical",
+      "power": "unavailable"
+    },
+    "recommendation": "Проверьте указанные канал",
+    "sources": [
+      "d1",
+      "coverage"
+    ]
+  },
+  {
+    "name": "inside",
+    "rule": "F07",
+    "facts": {
+      "kind": "physical",
+      "temperature": "within",
+      "power": "within"
+    },
+    "recommendation": "Сохраните групповое",
+    "sources": [
+      "d1",
+      "r"
+    ]
+  },
+  {
+    "name": "inside_positive",
+    "rule": "S01",
+    "facts": {
+      "kind": "space",
+      "internal_if": "yes",
+      "external_if": "no",
+      "coverage": "complete"
+    },
+    "recommendation": "Начните с отмеченных",
+    "sources": [
+      "space",
+      "coverage"
+    ]
+  },
+  {
+    "name": "both_positive",
+    "rule": "S02",
+    "facts": {
+      "kind": "space",
+      "internal_if": "yes",
+      "external_if": "yes"
+    },
+    "recommendation": "Сопоставьте перечисленные",
+    "sources": [
+      "space",
+      "coverage"
+    ]
+  },
+  {
+    "name": "inside_zero_outside_positive",
+    "rule": "S03",
+    "facts": {
+      "kind": "space",
+      "internal_if": "no",
+      "inside_coverage": "complete",
+      "external_if": "yes"
+    },
+    "recommendation": "Проверьте внешний",
+    "sources": [
+      "space",
+      "coverage"
+    ]
+  },
+  {
+    "name": "outside_zero_incomplete",
+    "rule": "S04",
+    "facts": {
+      "kind": "space",
+      "external_if": "no",
+      "outside_coverage": "partial"
+    },
+    "recommendation": "Проверьте перечисленные",
+    "sources": [
+      "space",
+      "coverage"
+    ]
+  },
+  {
+    "name": "coverage_e_positive",
+    "rule": "S05",
+    "facts": {
+      "kind": "space",
+      "internal_if": "yes",
+      "external_if": "yes",
+      "coverage": "complete",
+      "greater_inside": "yes"
+    },
+    "recommendation": "Начните с выбранной",
+    "sources": [
+      "space"
+    ]
+  },
+  {
+    "name": "colocated",
+    "rule": "C01",
+    "facts": {
+      "kind": "peer",
+      "positive_overlap": "yes"
+    },
+    "recommendation": "Используйте общий такт",
+    "sources": [
+      "events"
+    ]
+  },
+  {
+    "name": "same_witness",
+    "rule": "C02",
+    "facts": {
+      "kind": "peer",
+      "positive_overlap": "yes",
+      "both_r": "yes",
+      "same_tick": "yes",
+      "same_channel": "yes",
+      "same_direction": "yes"
+    },
+    "recommendation": "Сравните измерения",
+    "sources": [
+      "r",
+      "events",
+      "interpretation"
+    ]
+  },
+  {
+    "name": "same_channel_opposite_sign",
+    "rule": "C03",
+    "facts": {
+      "kind": "peer",
+      "positive_overlap": "yes",
+      "both_r": "yes",
+      "same_tick": "yes",
+      "same_channel": "yes",
+      "same_direction": "no"
+    },
+    "recommendation": "Разберите указанные каналы",
+    "sources": [
+      "r",
+      "events"
+    ]
+  },
+  {
+    "name": "different_witness_times",
+    "rule": "C04",
+    "facts": {
+      "kind": "peer",
+      "positive_overlap": "yes",
+      "both_r": "yes",
+      "same_tick": "no"
+    },
+    "recommendation": "Откройте оба исходных такта",
+    "sources": [
+      "r",
+      "ttl",
+      "events"
+    ]
+  },
+  {
+    "name": "missing_witness",
+    "rule": "C05",
+    "facts": {
+      "kind": "peer",
+      "positive_overlap": "yes",
+      "both_r": "no"
+    },
+    "recommendation": "Проверьте указанную группу",
+    "sources": [
+      "r",
+      "events",
+      "coverage"
+    ]
+  },
+  {
+    "name": "equal",
+    "rule": "I01",
+    "facts": {
+      "kind": "sets",
+      "comparable": "yes",
+      "sets_equal": "yes"
+    },
+    "recommendation": "Сначала проверьте общие узлы",
+    "sources": [
+      "r",
+      "if"
+    ]
+  },
+  {
+    "name": "overlap",
+    "rule": "I02",
+    "facts": {
+      "kind": "sets",
+      "comparable": "yes",
+      "sets_equal": "no",
+      "nonempty_intersection": "yes"
+    },
+    "recommendation": "Сначала проверьте общие узлы",
+    "sources": [
+      "r",
+      "if"
+    ]
+  },
+  {
+    "name": "disjoint",
+    "rule": "I03",
+    "facts": {
+      "kind": "sets",
+      "comparable": "yes",
+      "sets_equal": "no",
+      "nonempty_intersection": "no"
+    },
+    "recommendation": "Сначала сверьте узлы R",
+    "sources": [
+      "r",
+      "if"
+    ]
+  },
+  {
+    "name": "empty_if",
+    "rule": "I03",
+    "facts": {
+      "kind": "sets",
+      "comparable": "yes",
+      "sets_equal": "no",
+      "nonempty_intersection": "no",
+      "if_empty": "yes"
+    },
+    "recommendation": "Сначала сверьте узлы R",
+    "sources": [
+      "r",
+      "if"
+    ]
+  },
+  {
+    "name": "missing_hosts",
+    "rule": "I04",
+    "facts": {
+      "kind": "sets",
+      "comparable": "no"
+    },
+    "recommendation": "Используйте только известные узлы",
+    "sources": [
+      "r",
+      "if",
+      "coverage"
+    ]
+  },
+  {
+    "name": "positive_transfer",
+    "rule": "D01",
+    "facts": {
+      "kind": "decision",
+      "vote": "positive",
+      "carried": "yes"
+    },
+    "recommendation": "Проверьте исходные",
+    "sources": [
+      "ttl"
+    ]
+  },
+  {
+    "name": "bi2_without_r",
+    "rule": "D02",
+    "facts": {
+      "kind": "decision",
+      "vote": "positive",
+      "b_active": "yes",
+      "i2_active": "yes",
+      "r_active": "no"
+    },
+    "recommendation": "Начните с доступных IF",
+    "sources": [
+      "votes",
+      "if"
+    ]
+  },
+  {
+    "name": "unknown",
+    "rule": "D03",
+    "facts": {
+      "kind": "decision",
+      "vote": "unknown"
+    },
+    "recommendation": "Проверьте указанные причины",
+    "sources": [
+      "votes",
+      "coverage"
+    ]
+  },
+  {
+    "name": "negative_one_vote",
+    "rule": "D04",
+    "facts": {
+      "kind": "decision",
+      "vote": "negative",
+      "single_vote": "yes"
+    },
+    "recommendation": "Если нужен разбор",
+    "sources": [
+      "votes",
+      "ttl"
+    ]
+  },
+  {
+    "name": "unpublished",
+    "rule": "D05",
+    "facts": {
+      "kind": "decision",
+      "published": "no"
+    },
+    "recommendation": "В активном запуске",
+    "sources": [
+      "coverage",
+      "events"
+    ]
+  }
+]

@@ -1,5 +1,15 @@
 # cluster-anomaly-detection-v2
 
+## Экспертная подсистема Summit
+
+Встроенный Go-вывод по 26 правилам объясняет опубликованные решения
+детектора в диалоге Cluster Monitor. [Руководство](docs/EXPERT-KNOWLEDGE.md) ·
+[Приёмка](docs/EXPERT-KNOWLEDGE-ACCEPTANCE.md) ·
+[Сценарии и снимки для защиты](docs/defense/README.md).
+
+Работы по дисциплине, исходная ER-модель и первый Python-прототип находятся
+в [kdbd-cluster-monitoring](https://github.com/butorovv/kdbd-cluster-monitoring).
+
 ## P14: экспериментальный итог 07.11.2026
 
 **P14 SYSTEM STATUS: INCONCLUSIVE.** Девять завершённых сравнительных full Summit D2
